@@ -22,7 +22,7 @@ class DeviceReaderConfig:
         self,
         timeout: int = 60,
         use_encryption: bool = False,
-        persistent_connection: bool = False,
+        persistent_connection: bool = True,  # TEST ONLY: on by default on this branch
     ):
         self.timeout = timeout
         self.use_encryption = use_encryption
