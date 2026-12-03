@@ -71,11 +71,12 @@ class TestDeviceReader(unittest.IsolatedAsyncioTestCase):
             ble_client=self.ble_mock,
         )
 
-    async def test_default_disconnects_after_each_read(self):
+    async def test_non_persistent_disconnects_after_each_read(self):
         reader = DeviceReader(
             "00:11:00:11:00:11",
             BaseDeviceV1(),
             asyncio.Future,
+            DeviceReaderConfig(persistent_connection=False),
             ble_client=self.ble_mock,
         )
 
