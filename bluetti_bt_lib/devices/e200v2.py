@@ -2,6 +2,7 @@ from decimal import Decimal
 
 from ..base_devices import BaseDeviceV2
 from ..fields import FieldName, UIntField, DecimalField, BoolField
+from ..registers import ReadableRegisters
 
 
 class E200V2(BaseDeviceV2):
@@ -23,3 +24,9 @@ class E200V2(BaseDeviceV2):
                 BoolField(FieldName.DC_OUTPUT_ON, 2012),
             ],
         )
+        # Read on its own, 1300 (grid frequency) is always 0 on the Elite 200 V2:
+        # read it with the rest of the grid block, as the Bluetti app does
+        self.polling_registers = [
+            ReadableRegisters(1300, 31) if r.starting_address == 1300 else r
+            for r in self.polling_registers
+        ]
