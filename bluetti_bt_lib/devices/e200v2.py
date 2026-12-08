@@ -19,9 +19,9 @@ class E200V2(BaseDeviceV2):
                 # TEST ONLY: load voltage in the Bluetti app, to compare with 1511
                 DecimalField(FieldName.INTERNAL_AC_VOLTAGE, 1431, 1),
                 DecimalField(FieldName.AC_OUTPUT_CURRENT, 1432, 1),
-                DecimalField(FieldName.AC_OUTPUT_FREQUENCY, 1470, 1),
-                # TEST ONLY: inverter frequency in the Bluetti app, to compare with 1470
-                DecimalField(FieldName.INTERNAL_AC_FREQUENCY, 1500, 1),
+                # TEST ONLY: the slot used before 1500, kept to compare the two
+                DecimalField(FieldName.INTERNAL_AC_FREQUENCY, 1470, 1),
+                DecimalField(FieldName.AC_OUTPUT_FREQUENCY, 1500, 1),
                 DecimalField(FieldName.AC_OUTPUT_VOLTAGE, 1511, 1),
                 BoolField(FieldName.AC_OUTPUT_ON, 2011),
                 BoolField(FieldName.DC_OUTPUT_ON, 2012),
